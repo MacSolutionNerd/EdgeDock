@@ -66,11 +66,6 @@ You probably **don't** need it if your Dock is at the bottom (macOS already show
 - **Adapts by itself.** Plug in or unplug a screen, rearrange displays, or move your real Dock, and EdgeDock rebuilds itself.
 - **Is small and private.** One Swift file, no dependencies, no network access, no analytics.
 
-<p align="center">
-  <img src="docs/styles.png" alt="EdgeDock in its styles: Tahoe, Big Sur–Sequoia, Yosemite–Catalina, Leopard–Mavericks, Tiger" width="700"><br>
-  <sub>Left to right: Tahoe · Big Sur–Sequoia · Yosemite–Catalina · Leopard–Mavericks · Tiger</sub>
-</p>
-
 ---
 
 ## Install
@@ -158,17 +153,89 @@ Open them from the **EdgeDock icon in the menu bar → Settings…**, or by open
   <img src="docs/settings.png" alt="EdgeDock settings window" width="400">
 </p>
 
-| Section | Options |
-|---|---|
-| **Screens** | One row per screen: **Automatic** (same side as your Dock), **Left**, **Right**, **Bottom** or **Off**. Remembered per screen, including tablets and virtual displays that come and go. |
-| **Copy my Dock exactly** *(on by default)* | Follows this Mac's Dock settings: size, magnification, auto-hide and its timing, indicators, recent apps, "show only open apps", and the look for your macOS version. Turn it off to use EdgeDock's own settings below. Your Dock's items are copied either way. |
-| **Showing and hiding** | Automatically hide and show · Open dock instantly · Activation distance · Show and hide animation · Reveal delay · Push to reveal · Keep windows out from under the dock |
-| **Between screens** | Pause the pointer at the edge, or let it glide through · Delay on edges between screens |
-| **Size** | Match my Dock's size · Icon size (16–128 pt) · Magnification · Resize by dragging the divider |
-| **Look** | Match this Mac, or one of the other styles |
-| **General** | Show in menu bar · Open at login |
+Every option has an ⓘ button in the app that explains it. Here is what each one does.
 
-Every option has an ⓘ button in the app that explains it.
+### Your Dock is on another screen *(only shown when it happens)*
+
+macOS puts a side Dock on the screen that is furthest out. If that's no longer your Mac's own screen, a box at the top says where your Dock went, and EdgeDock shows a copy of it on your Mac's screen in the meantime.
+
+- **Move Screens to the Right / Left** rearranges the other screens to the opposite side of your Mac's screen, so macOS brings the real Dock back. Nothing moves until you click it.
+- **Open Displays Settings…** lets you arrange them yourself.
+
+### Permissions *(only shown while one is missing)*
+
+An **Allow…** button for Accessibility or Screen Recording. See [First run: permissions](#first-run-permissions). The row disappears once it's allowed.
+
+### Screens
+
+One row per connected screen, each with a short line saying what's on it right now.
+
+| Choice | What it does |
+|---|---|
+| **Automatic** *(default)* | Puts the dock on the same side as your real Dock. Shows nothing if your Dock is at the bottom, because a bottom Dock already appears on every screen. |
+| **Left / Right / Bottom** | Puts the dock on that edge of this screen, whatever your real Dock does. |
+| **Off** | No dock on this screen. |
+
+Your Mac's main screen belongs to the real Dock and shows **Real Dock only**, unless the real Dock has moved away (then you can choose to show a copy there or not). Choices are remembered per screen, so a tablet or virtual display gets its own setting back when it reconnects. After each change the docks show for a moment so you can see the result.
+
+### Copy my Dock exactly *(on by default)*
+
+**On:** EdgeDock follows this Mac's Dock settings and greys out the matching options below.
+
+| Copied from your Dock | Where you set it on the real Dock |
+|---|---|
+| Size | System Settings → Desktop & Dock → Size |
+| Magnification | Desktop & Dock → Magnification |
+| Automatically hide and show, its delay and animation speed | Desktop & Dock → Automatically hide and show the Dock |
+| Indicators for open apps | Desktop & Dock → Show indicators for open applications |
+| Recent apps | Desktop & Dock → Show suggested and recent apps in Dock |
+| Launch bounce | Desktop & Dock → Animate opening applications |
+| Look | The Dock style of this Mac's macOS version |
+
+**Off:** EdgeDock uses its own size, delay, magnification and style from the settings below. Your Dock's items, recent apps and indicators are still copied either way.
+
+### Showing and hiding
+
+| Option | Default | What it does |
+|---|---|---|
+| **Automatically hide and show the dock** | On | The dock hides and slides in when the pointer reaches its edge. Off keeps it on screen. With *Copy my Dock exactly* on, this is your real Dock's own setting, so the switch changes your real Dock too. |
+| **Open dock instantly** | Off | The dock appears the moment the pointer touches the edge: no delay, no animation, no pause between screens. The four settings below are greyed out while it's on. Great for tablets. |
+| **Activation distance** | 2 pt | How far from the edge the pointer opens the dock, up to the dock's own thickness. Raise it if the edge is hard to hit, for example with a finger on a tablet. |
+| **Show and hide animation** | Same as my Dock | **Instant**, **Fast** or **Normal** slide. |
+| **Reveal delay** | 0.25 s | 0 to 0.8 s. How long the pointer rests at the edge before the dock appears. |
+| **Push to reveal** | Touch | **Touch**, **Light**, **Firm** or **Hard**. Above Touch, you have to keep pushing the pointer against the edge, so the dock doesn't pop up while you work near it. |
+| **Keep windows out from under the dock** | On | When a dock stays visible, windows on that screen are moved out from under it, as macOS does for the Dock. Needs Accessibility. |
+
+### Between screens
+
+These apply when a dock sits on an edge that borders another screen, where the pointer would normally just pass through.
+
+| Option | Default | What it does |
+|---|---|---|
+| **Pause the pointer at the edge** | Selected | Moving onto the next screen, the pointer stops briefly at the dock's edge. Rest there and the dock appears; keep pushing and you carry on to the other screen. |
+| **Let the pointer glide through** | | No resistance between screens. Rest the pointer just inside the edge and the dock appears. |
+| **Delay on edges between screens** | 0.3 s | 0.1 to 1 s. How long to rest there before the dock appears, so passing through doesn't pop it up. |
+
+### Size
+
+| Option | Default | What it does |
+|---|---|---|
+| **Match my Dock's size** | On | Uses the same icon size as your real Dock. |
+| **Icon size** | 48 pt | 16 to 128 pt, when *Match my Dock's size* is off. If the dock would be taller than the screen, icons shrink to fit. |
+| **Magnification** | Off | Icons grow around the pointer, like the Dock's magnification. |
+| **Resize by dragging the divider** | On | Shows the Dock's resize pointer over the divider line; drag it to make the dock bigger or smaller. Like on the real Dock, this resizes your real Dock too. |
+
+### Look
+
+**Style:** *Match this Mac* (default), or one of: macOS Tahoe 26 Liquid Glass · macOS Big Sur to Sequoia · OS X Yosemite to Catalina · Mac OS X Leopard to Mavericks · Mac OS X Tiger and earlier. Each one adapts to Light and Dark Mode where the original did. Available when *Copy my Dock exactly* is off.
+
+### General
+
+| Option | Default | What it does |
+|---|---|---|
+| **Show in menu bar** | On | The EdgeDock menu-bar icon, with one line per screen to switch it quickly and a warning if your Dock has moved. When hidden, open EdgeDock again from Applications or Spotlight to get to Settings. |
+| **Open at login** | Off | Starts EdgeDock when you log in. It also appears in System Settings → General → Login Items. |
+
 
 ---
 
