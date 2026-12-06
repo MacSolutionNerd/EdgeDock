@@ -66,6 +66,11 @@ You probably **don't** need it if your Dock is at the bottom (macOS already show
 - **Adapts by itself.** Plug in or unplug a screen, rearrange displays, or move your real Dock, and EdgeDock rebuilds itself.
 - **Is small and private.** One Swift file, no dependencies, no network access, no analytics.
 
+<p align="center">
+  <img src="docs/styles.png" alt="EdgeDock in its five styles on a Mac screen: Tahoe, Big Sur–Sequoia, Yosemite–Catalina, Leopard–Mavericks, Tiger" width="800"><br>
+  <sub>Captured on a Retina screen. Left to right: Tahoe · Big Sur–Sequoia · Yosemite–Catalina · Leopard–Mavericks · Tiger</sub>
+</p>
+
 ---
 
 ## Install
