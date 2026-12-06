@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://buymeacoffee.com/macsolution_nerd"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-☕-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a><br>
   <sub>EdgeDock is free, with no ads, no tracking and no paid version. I build it in my spare time because I wanted it myself.<br>
-  If it makes your day a little easier, a coffee genuinely helps me keep it updated for new macOS versions. Thank you! 🙏</sub>
+  If it makes your day a little easier, a coffee genuinely helps me keep developing it and update it frequently. Thank you! 🙏</sub>
 </p>
 
 <p align="center">
