@@ -99,14 +99,14 @@ brew tap macsolutionnerd/tap
 ```
 
 ```bash
-brew trust macsolutionnerd/tap
+brew trust --cask macsolutionnerd/tap/edgedock
 ```
 
 ```bash
 brew install --cask edgedock
 ```
 
-Recent Homebrew versions ask you to trust a tap before installing from it; that's the middle line. macOS will still ask you to allow EdgeDock the first time (see step 3 above).
+Recent Homebrew versions ask you to trust an app from a third-party tap before installing it; that's the middle line, and it trusts EdgeDock only. macOS will still ask you to allow EdgeDock the first time (see step 3 above).
 
 ### Option 3: build from source
 
