@@ -300,8 +300,6 @@ p{text-wrap:pretty}
 /* EdgeDock additions */
 .btn.coffee{background:#FFDD00;border-color:#FFDD00;color:#1d1d1f}
 .btn.coffee:hover{background:#ffd000;border-color:#ffd000;color:#1d1d1f}
-.coffee-strip{background:var(--surface);text-align:center;font-size:var(--t-small);color:var(--muted);padding:var(--space-2) var(--gutter)}
-.coffee-strip a{color:var(--ink);font-weight:var(--w-medium)}
 .il-real{fill:var(--muted)}
 .il-ed{fill:var(--signal)}
 .il-label{font:600 15px var(--body);fill:var(--muted)}
