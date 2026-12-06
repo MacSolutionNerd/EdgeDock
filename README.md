@@ -133,12 +133,12 @@ mv EdgeDock.app /Applications/ && open /Applications/EdgeDock.app
 
 ## First run: permissions
 
-EdgeDock works straight away with **no permissions**. Two optional ones turn on the rest of the real Dock's features. Settings shows an **Allow…** button for each one that's missing.
+EdgeDock works straight away with **no permissions**. Two optional ones turn on the rest of the real Dock's features. Settings shows an **Allow…** button for each one you need that's missing.
 
 | Permission | What it adds | Without it |
 |---|---|---|
 | **Accessibility** (recommended) | Red badges on icons, minimized windows in the Dock, each app's window list in its right-click menu, and *Keep windows out from under the dock*. EdgeDock only **reads** this information, except that it moves windows out from under a dock that stays visible, if you turn that on. | Icons, folders, the Trash, and opening and switching apps all still work. |
-| **Screen Recording** (optional) | Minimized windows show as a small picture of the window, like the real Dock. | Minimized windows show their app's icon. |
+| **Screen Recording** (only if you turn on *Pictures of minimized windows*) | Minimized windows show as a small picture of the window, like the real Dock. | Minimized windows show their app's icon. |
 
 After allowing a permission, quit and reopen EdgeDock. If a permission stops working after an update, switch it off and on again in System Settings → Privacy & Security; macOS forgets it when the app changes.
 
@@ -147,7 +147,9 @@ After allowing a permission, quit and reopen EdgeDock. If a permission stops wor
 ## Privacy and safety
 
 - **No network.** EdgeDock contains no networking code. Nothing leaves your Mac.
-- **Screen Recording is used only for minimized-window pictures.** EdgeDock keeps a small snapshot of the front window in memory. Only windows you minimize keep theirs on disk, in `~/Library/Caches/io.github.dogaceroglu.edgedock/WindowShots`, readable only by your user account. Each picture is deleted as soon as its window comes back or closes. It never records video.
+- **EdgeDock doesn't look at your screen unless you ask it to.** *Pictures of minimized windows* is **off by default**. Off, EdgeDock takes no pictures and doesn't need Screen Recording.
+- **When you turn it on**, nothing is captured on a schedule. macOS throws a window's picture away the moment it's minimized, so EdgeDock takes one of the **front window only** just before, and only when a minimize is likely: the pointer is on the window's buttons (the yellow one minimizes), you click its title bar (a double-click can minimize) or the menu bar (Window → Minimize), or you press ⌘ (⌘M; at most every 30 seconds per window). Pictures are 256 px at most and kept in memory. Only windows you actually minimize keep theirs on disk, in `~/Library/Caches/io.github.dogaceroglu.edgedock/WindowShots`, readable only by your user account, until the window comes back or closes. Turning the switch off deletes every picture. It never records video.
+- **You can check it.** EdgeDock logs every picture it takes and why. Run `log stream --predicate 'subsystem == "io.github.dogaceroglu.edgedock"'` in Terminal to watch.
 - **Your real Dock is left alone.** EdgeDock reads your Dock's settings to copy them. It changes your Dock only when you ask it to, through the same controls the real Dock has: its right-click menus (*Keep in Dock*, *Remove from Dock*, *Turn Hiding On*, *Position on Screen* and so on), dragging the divider to resize, or the auto-hide switch while *Copy my Dock exactly* is on. A change that would wipe a whole section of your Dock at once is refused.
 - **Destructive actions ask first.** *Empty Trash* asks for confirmation, like Finder does.
 - **Screens are only rearranged when you click** *Move Screens to the Right/Left*.
@@ -191,7 +193,7 @@ macOS puts a side Dock on the screen that is furthest out. If that's no longer y
 
 ### Permissions *(only shown while one is missing)*
 
-An **Allow…** button for Accessibility or Screen Recording. See [First run: permissions](#first-run-permissions). The row disappears once it's allowed.
+An **Allow…** button for Accessibility, or for Screen Recording if *Pictures of minimized windows* is on. See [First run: permissions](#first-run-permissions). The row disappears once it's allowed.
 
 ### Screens
 
@@ -255,6 +257,8 @@ These apply when a dock sits on an edge that borders another screen, where the p
 ### Look
 
 **Style:** *Match this Mac* (default), or one of: macOS Tahoe 26 Liquid Glass · macOS Big Sur to Sequoia · OS X Yosemite to Catalina · Mac OS X Leopard to Mavericks · Mac OS X Tiger and earlier. Each one adapts to Light and Dark Mode where the original did. Available when *Copy my Dock exactly* is off.
+
+**Pictures of minimized windows** *(off by default)*: shows a minimized window as a small picture of itself, like the real Dock, instead of its app's icon. Needs Screen Recording, and takes a picture only right before a likely minimize. See [Privacy and safety](#privacy-and-safety).
 
 ### General
 

@@ -12,6 +12,7 @@ import ServiceManagement
 import UniformTypeIdentifiers
 import ScreenCaptureKit
 import CoreImage
+import os
 
 // MARK: - The real Dock's preferences
 
@@ -121,6 +122,9 @@ enum Settings {
     /// Drag the divider line to make the dock bigger or smaller, with the ⟷ pointer over it.
     static var resizeByDragging: Bool { value("resizeByDragging") as? Bool ?? true }
     static var catchPointer: Bool { value("catchPointer") as? Bool ?? true }
+    /// Pictures of minimized windows, like the real Dock's. Off unless the user turns it on: it needs
+    /// Screen Recording and briefly captures the front window right before a likely minimize.
+    static var windowPictures: Bool { value("windowPictures") as? Bool ?? false }
 }
 
 /// Everything that decides how a dock is drawn and behaves, resolved once per rebuild.
@@ -568,22 +572,34 @@ func minimizedTile(_ shot: CGImage, app: NSImage?) -> NSImage {
 }
 
 /// Pictures of windows for minimized-window tiles. macOS drops a window's picture the moment it's
-/// minimized (only the Dock keeps one), so EdgeDock keeps a small, recent snapshot of the front
-/// window instead. A snapshot costs ~70 ms of CPU, so it's only taken when a minimize is likely:
-/// on switching apps, while the pointer is on the front window's title bar or the menu bar, or ⌘ is
-/// held (at most every 2 s), and otherwise once a minute. Only with Screen Recording allowed;
-/// without it, minimized windows show their app's icon. Snapshots are 256 px at most, kept in
-/// memory only, and dropped when their window closes.
+/// minimized (only the Dock keeps one), so EdgeDock has to take its own small picture just before.
+/// Off by default ("Pictures of minimized windows" in Settings), and only with Screen Recording allowed.
+/// When on, nothing is captured on a schedule: a picture of the front window is taken only right
+/// before a likely minimize, with a pause per window between pictures:
+///   - the pointer is on the window's buttons (the yellow one minimizes),
+///   - a click in its title bar (a double-click can minimize) or the menu bar (Window → Minimize),
+///   - ⌘ is pressed (⌘M), at most every 30 s per window.
+/// Pictures are 256 px at most and kept in memory; only windows actually minimized are kept on disk.
+/// Each picture is logged: `log stream --predicate 'subsystem == "io.github.dogaceroglu.edgedock"'`.
 enum WindowShots {
     static var allowed: Bool { CGPreflightScreenCaptureAccess() }
     static func request() { _ = CGRequestScreenCaptureAccess() }
     private(set) static var shots: [CGWindowID: CGImage] = [:]
     private static var scWindows: [CGWindowID: AnyObject] = [:]   // SCWindow, looked up once per window
     private static var timer: Timer?
+    private static var monitors: [Any] = []
+    private static var activation: NSObjectProtocol?
     private static var busy = false
     private static var ticks = 0
-    private static var lastSnap = Date.distantPast
+    private static var lastPicture: [CGWindowID: Date] = [:]   // per window, for the pause between pictures
+    private static var lastLook = Date.distantPast
+    private static var commandDown = false
     private static var frontTitleBar = NSRect.zero   // the front window's title-bar band, screen coordinates
+    private static var frontButtons = NSRect.zero    // its close / minimize / zoom buttons, a little enlarged
+    private static let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "EdgeDock", category: "WindowPictures")
+
+    /// On only when the user turned the switch on and Screen Recording is allowed.
+    static var active: Bool { Settings.windowPictures && allowed }
 
     /// Pictures of minimized windows (only those) are also kept on disk, readable only by this user,
     /// so a window minimized before EdgeDock restarts still shows its picture (a minimized window
@@ -642,25 +658,55 @@ enum WindowShots {
         return Set(list.compactMap { $0[kCGWindowNumber as String] as? CGWindowID })
     }
 
-    static func start() {
+    /// Starts or stops watching for minimizes to match the switch and the permission.
+    static func sync() { active ? start() : stop() }
+
+    private static func start() {
         guard timer == nil else { return }
         loadSaved()
         prune()   // right away: drop saved pictures of windows that came back while EdgeDock was off
-        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification,
-                                                          object: nil, queue: .main) { _ in
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { snap() }
+        // Switching apps only re-reads where the front window is; it takes no picture.
+        activation = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification,
+                                                                       object: nil, queue: .main) { _ in look() }
+        // A cheap check 4 times a second: the pointer position against the front window's buttons.
+        let t = Timer(timeInterval: 0.25, repeats: true) { _ in
+            if Date().timeIntervalSince(lastLook) > 1 { look() }
+            if frontButtons.contains(NSEvent.mouseLocation) { snap("pointer on the window's buttons", pause: 3) }
         }
-        // A cheap check each second: pointer position and modifier keys only.
-        let t = Timer(timeInterval: 1, repeats: true) { _ in
-            let p = NSEvent.mouseLocation
-            let menuBar = NSScreen.screens.contains { $0.frame.contains(p) && p.y > $0.frame.maxY - 26 }
-            let likely = NSEvent.modifierFlags.contains(.command) || frontTitleBar.contains(p) || menuBar
-            let age = Date().timeIntervalSince(lastSnap)
-            if (likely && age > 2) || age > 60 { snap() }
-        }
-        t.tolerance = 0.5
+        t.tolerance = 0.05
         RunLoop.main.add(t, forMode: .common)
         timer = t
+        // Clicks and ⌘ (macOS delivers these only with Accessibility allowed; without it, the pointer check alone).
+        if let m = NSEvent.addGlobalMonitorForEvents(matching: .leftMouseDown, handler: { _ in
+            let p = NSEvent.mouseLocation
+            let menuBar = NSScreen.screens.contains { $0.frame.contains(p) && p.y > $0.frame.maxY - 26 }
+            if frontTitleBar.contains(p) { snap("click in the title bar", pause: 5) }
+            else if menuBar { snap("click in the menu bar", pause: 10) }
+        }) { monitors.append(m) }
+        if let m = NSEvent.addGlobalMonitorForEvents(matching: .flagsChanged, handler: { e in
+            let down = e.modifierFlags.contains(.command)
+            if down && !commandDown { snap("⌘ pressed", pause: 30) }
+            commandDown = down
+        }) { monitors.append(m) }
+        log.notice("Pictures of minimized windows: on")
+    }
+
+    /// Stops everything and forgets every picture, in memory and on disk.
+    private static func stop() {
+        let wasOn = timer != nil
+        timer?.invalidate(); timer = nil
+        monitors.forEach { NSEvent.removeMonitor($0) }; monitors = []
+        if let a = activation { NSWorkspace.shared.notificationCenter.removeObserver(a) }; activation = nil
+        shots = [:]; scWindows = [:]; savedHash = [:]; lastPicture = [:]
+        frontTitleBar = .zero; frontButtons = .zero
+        if let folder { disk.async { try? FileManager.default.removeItem(at: folder) } }
+        if wasOn { log.notice("Pictures of minimized windows: off, all pictures deleted") }
+    }
+
+    /// Re-reads where the front window is (no picture).
+    private static func look() {
+        lastLook = Date()
+        if frontWindow() == nil { frontTitleBar = .zero; frontButtons = .zero }
     }
 
     /// The front window of the frontmost app, if it's an ordinary window.
@@ -675,14 +721,16 @@ enum WindowShots {
         if let d = w?[kCGWindowBounds as String] as? NSDictionary, let b = CGRect(dictionaryRepresentation: d) {
             let top = NSScreen.screens.first?.frame.maxY ?? 0   // window bounds count down from the main screen's top
             frontTitleBar = NSRect(x: b.minX, y: top - b.minY - 40, width: b.width, height: 40)
+            frontButtons = NSRect(x: b.minX, y: top - b.minY - 36, width: 92, height: 36)
         }
         return w?[kCGWindowNumber as String] as? CGWindowID
     }
 
-    static func snap() {
-        guard #available(macOS 14.0, *), !busy, allowed else { return }
-        lastSnap = Date()
-        guard let id = frontWindow() else { return }
+    private static func snap(_ reason: String, pause: TimeInterval) {
+        guard #available(macOS 14.0, *), !busy, active, let id = frontWindow() else { return }
+        if let last = lastPicture[id], Date().timeIntervalSince(last) < pause { return }
+        lastPicture[id] = Date()
+        log.notice("Picture of the front window (\(id, privacy: .public)): \(reason, privacy: .public)")
         ticks += 1
         if ticks % 10 == 0 { prune() }
         busy = true
@@ -722,12 +770,13 @@ enum WindowShots {
             if let url = file(id) { disk.async { try? FileManager.default.removeItem(at: url) } }
         }
         shots = shots.filter { alive.contains($0.key) }
+        lastPicture = lastPicture.filter { alive.contains($0.key) }
         scWindows = scWindows.filter { alive.contains($0.key) }
     }
 
     /// The window number of an app's minimized window with this title (window titles need Screen Recording).
     static func minimizedID(pid: pid_t, title: String) -> CGWindowID? {
-        guard allowed, let list = CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as? [[String: Any]] else { return nil }
+        guard active, let list = CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as? [[String: Any]] else { return nil }
         let candidates = list.filter {
             ($0[kCGWindowOwnerPID as String] as? pid_t) == pid && ($0[kCGWindowLayer as String] as? Int) == 0
                 && ($0[kCGWindowIsOnscreen as String] as? Bool) != true && ($0[kCGWindowName as String] as? String ?? "") == title
@@ -2584,6 +2633,7 @@ struct SettingsView: View {
     @AppStorage("showMenuBarIcon") var showMenuBarIcon = true
     @AppStorage("activationDistance") var activationDistance = 2.0
     @AppStorage("resizeByDragging") var resizeByDragging = true
+    @AppStorage("windowPictures") var windowPictures = false
     /// The dock's thickness: icon plus the padding on both sides, plus its gap from the edge.
     private var maxActivation: Double {
         let i = DockConfig.current().iconSize
@@ -2644,7 +2694,7 @@ struct SettingsView: View {
                 NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!)
             }
         } label: {
-            Info("Pictures of minimized windows", "Optional. Like the real Dock, EdgeDock can show a minimized window as a small picture of it with its app’s icon in the corner. macOS only allows that with Screen Recording access; without it, minimized windows show their app’s icon.\n\nEdgeDock keeps a small snapshot of the front window in memory, taken when you switch apps or head for its title bar or the menu bar. Only windows you minimize keep theirs on disk (readable only by you), so they still show after a restart; each is deleted once its window comes back or closes. It never records video and nothing leaves your Mac. After allowing it, quit and reopen EdgeDock.")
+            Info("Allow Screen Recording", "“Pictures of minimized windows” is on, and macOS only allows taking a picture of a window with Screen Recording access. After allowing it, quit and reopen EdgeDock. Or turn the switch off: minimized windows then show their app’s icon.")
         }
     }
 
@@ -2666,10 +2716,10 @@ struct SettingsView: View {
             }
 
             // Missing permission first, so it isn't missed; once allowed the row disappears.
-            if !axAllowed || !shotsAllowed {
+            if !axAllowed || (windowPictures && !shotsAllowed) {
                 Section {
                     if !axAllowed { accessRow }
-                    if !shotsAllowed { shotsRow }
+                    if windowPictures && !shotsAllowed { shotsRow }
                 }
             }
 
@@ -2811,6 +2861,16 @@ struct SettingsView: View {
                 } label: {
                     Info("Style", (DockStyle(rawValue: mirror ? "system" : dockStyle) ?? .system).blurb)
                 }
+                Toggle(isOn: Binding(get: { windowPictures }, set: { on in
+                    windowPictures = on
+                    if on && !WindowShots.allowed {
+                        WindowShots.request()
+                        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!)
+                    }
+                    WindowShots.sync()
+                })) {
+                    Info("Pictures of minimized windows", "Off: minimized windows show their app’s icon, and EdgeDock never looks at your screen.\n\nOn: like the real Dock, a minimized window shows as a small picture of itself. macOS throws a window’s picture away when it’s minimized, so EdgeDock takes one just before, only when a minimize is likely: the pointer on the window’s buttons, a click in its title bar or the menu bar, or ⌘ pressed (at most every 30 s). Only the front window, 256 px at most, kept in memory; only minimized windows keep theirs on disk (readable only by you) until they come back or close. Needs Screen Recording. Nothing leaves your Mac, and turning this off deletes every picture.")
+                }
             } header: { Text("Look") }
 
             Section {
@@ -2824,7 +2884,11 @@ struct SettingsView: View {
             } header: { Text("General") }
         }
         .formStyle(.grouped)
-        .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in axAllowed = DockAX.trusted; shotsAllowed = WindowShots.allowed }
+        .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
+            axAllowed = DockAX.trusted
+            let s = WindowShots.allowed
+            if s != shotsAllowed { shotsAllowed = s; WindowShots.sync() }
+        }
         .frame(width: 460, height: min((NSScreen.main?.visibleFrame.height ?? 800) - 60, 780))
     }
 
@@ -2902,7 +2966,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Record whether macOS trusts this build for Accessibility, so a missing permission can be
         // diagnosed from outside: `defaults read io.github.dogaceroglu.edgedock accessibilityTrusted`.
         recordTrust()   // then again with every Dock check (watchDock)
-        WindowShots.start()   // does nothing until Screen Recording is allowed
+        WindowShots.sync()   // only if "Pictures of minimized windows" is on and Screen Recording allowed
         allowCursorInBackground()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         // ⌘-dragging the icon out of the menu bar removes it too, like other menu bar apps.

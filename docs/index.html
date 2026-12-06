@@ -26,7 +26,7 @@
   "description": "A free macOS app that shows an exact copy of your left- or right-side Dock on every screen the real Dock doesn't reach, including tablets used as second screens.",
   "url": "https://macsolutionnerd.github.io/EdgeDock/",
   "downloadUrl": "https://github.com/MacSolutionNerd/EdgeDock/releases/latest",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "license": "https://opensource.org/licenses/MIT",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
   "author": {"@type": "Person", "name": "MacSolutionNerd", "url": "https://github.com/MacSolutionNerd"}
@@ -174,7 +174,9 @@ brew install --cask edgedock</code>
     <details><summary>Does it change or replace my real Dock?</summary>
       <p>No. It only reads your Dock's settings. It changes your real Dock only when you use the same controls the real Dock has, such as Keep in Dock in its right-click menu.</p></details>
     <details><summary>Does anything leave my Mac?</summary>
-      <p>No. EdgeDock has no network code and no analytics. Accessibility and Screen Recording are optional and stay on your Mac.</p></details>
+      <p>No. EdgeDock has no network code and no analytics. Accessibility is optional and only read.</p></details>
+    <details><summary>Does EdgeDock look at my screen?</summary>
+      <p>Not unless you turn on “Pictures of minimized windows” (off by default). Then it takes a small picture of the front window only right before a likely minimize, such as when the pointer is on the window’s minimize button. It never records video, nothing leaves your Mac, and turning it off deletes every picture.</p></details>
     <details><summary>Is it really free?</summary>
       <p>Yes, and open source under the MIT license. If it helps you, <a href="https://buymeacoffee.com/macsolution_nerd">a coffee</a> is a kind way to say thanks.</p></details>
   </div>
