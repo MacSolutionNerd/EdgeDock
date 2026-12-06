@@ -1,4 +1,10 @@
 <p align="center">
+  <a href="https://buymeacoffee.com/macsolution_nerd"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-☕-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a><br>
+  <sub>EdgeDock is free, with no ads, no tracking and no paid version. I build it in my spare time because I wanted it myself.<br>
+  If it makes your day a little easier, a coffee genuinely helps me keep it updated for new macOS versions. Thank you! 🙏</sub>
+</p>
+
+<p align="center">
   <img src="docs/icon.png" width="128" alt="EdgeDock icon">
 </p>
 
@@ -11,7 +17,6 @@
 
 <p align="center">
   <a href="https://github.com/MacSolutionNerd/EdgeDock/releases/latest"><img src="https://img.shields.io/badge/download-latest-0A84FF" alt="Download"></a>
-  <a href="https://buymeacoffee.com/macsolution_nerd"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-blue" alt="macOS 13+">
   <img src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-universal-lightgrey" alt="Universal">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
