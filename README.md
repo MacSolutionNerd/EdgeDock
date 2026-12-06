@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/MacSolutionNerd/EdgeDock/releases/latest"><img src="https://img.shields.io/badge/download-latest-0A84FF" alt="Download"></a>
+  <a href="https://macsolutionnerd.github.io/EdgeDock/"><img src="https://img.shields.io/badge/website-EdgeDock-1d1d1f" alt="Website"></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-blue" alt="macOS 13+">
   <img src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-universal-lightgrey" alt="Universal">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
@@ -88,10 +89,26 @@ You probably **don't** need it if your Dock is at the bottom (macOS already show
    - **macOS 15 Sequoia and later:** click **Done**, open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to EdgeDock, and confirm.
    - **macOS 13–14:** right-click EdgeDock in Applications, choose **Open**, then **Open** again.
 
-   You only need to do this once. If you'd rather not trust a downloaded app, build it yourself (Option 2): it's a single file you can read.
+   You only need to do this once. If you'd rather not trust a downloaded app, build it yourself (Option 3): it's a single file you can read.
 4. A small EdgeDock icon appears in the menu bar, and the Dock appears on your other screens.
 
-### Option 2: build from source
+### Option 2: Homebrew
+
+```bash
+brew tap macsolutionnerd/tap
+```
+
+```bash
+brew trust macsolutionnerd/tap
+```
+
+```bash
+brew install --cask edgedock
+```
+
+Recent Homebrew versions ask you to trust a tap before installing from it; that's the middle line. macOS will still ask you to allow EdgeDock the first time (see step 3 above).
+
+### Option 3: build from source
 
 You need Xcode or the free Command Line Tools (`xcode-select --install`).
 
@@ -256,6 +273,31 @@ These apply when a dock sits on an edge that borders another screen, where the p
 3. Every other screen gets a dock on the edge you picked. EdgeDock never draws on top of the real Dock.
 4. If macOS has moved your real Dock off your Mac's own screen, EdgeDock shows a copy on your Mac's screen and a warning in Settings and the menu bar.
 5. On an edge that borders another screen, EdgeDock uses the *Between screens* settings; on an outer edge it uses your Dock's own delay.
+
+---
+
+## Questions people ask
+
+**Why does my Mac's Dock only show on one monitor?**
+When the Dock is on the left or right, macOS puts it only on the screen with the outermost left or right edge of your whole desktop. The other screens never get it. EdgeDock adds a copy of the Dock to those screens.
+
+**How do I get the Dock on my second monitor (or on every screen) with the Dock on the side?**
+macOS can't do it by itself: only a Dock at the bottom moves between screens. Install EdgeDock and every other screen gets its own side Dock, while your real Dock stays where it is.
+
+**My Dock moved to my external monitor and disappeared from my MacBook. How do I get it back?**
+macOS put it on the screen that's furthest to that side. In System Settings → Displays → Arrange, move the external screen to the other side of your MacBook, or let EdgeDock do it with one click (*Move Screens to the Right/Left*). Until then, EdgeDock shows a copy of your Dock on your MacBook's screen.
+
+**Can I have the Dock on my iPad (Sidecar) or Android tablet used as a second screen?**
+Yes. A tablet used as a display is just another screen to macOS, so EdgeDock gives it its own Dock, which you can tap.
+
+**Is there a free alternative to a Dock replacement app?**
+EdgeDock is free and open source (MIT). It doesn't replace your Dock: it copies it, and looks the same as the real one.
+
+**Does EdgeDock change or replace my real Dock?**
+No. It only reads your Dock's settings. It changes your real Dock only when you use the same controls the real Dock has, such as *Keep in Dock* or *Turn Hiding On* in its right-click menu.
+
+**Does it work on Apple Silicon and Intel, and which macOS?**
+Both, on macOS 13 Ventura or later, including macOS 15 Sequoia and macOS 26 Tahoe.
 
 ---
 

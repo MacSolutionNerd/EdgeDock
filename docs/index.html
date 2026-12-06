@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeDock: the Mac Dock on every screen, even on the left or right</title>
+<meta name="description" content="Dock on the left or right, and only one of your monitors gets it? EdgeDock is a free macOS app that adds an exact copy of your side Dock to every other screen, including iPad and Android tablets used as displays.">
+<link rel="canonical" href="https://macsolutionnerd.github.io/EdgeDock/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EdgeDock: your side Dock, on every screen">
+<meta property="og:description" content="A free macOS app that puts a copy of your left- or right-side Dock on the screens the real Dock won't go to.">
+<meta property="og:url" content="https://macsolutionnerd.github.io/EdgeDock/">
+<meta property="og:image" content="https://macsolutionnerd.github.io/EdgeDock/styles.png">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css?v=20261206a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "EdgeDock",
+  "operatingSystem": "macOS 13 or later",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "A free macOS app that shows an exact copy of your left- or right-side Dock on every screen the real Dock doesn't reach, including tablets used as second screens.",
+  "url": "https://macsolutionnerd.github.io/EdgeDock/",
+  "downloadUrl": "https://github.com/MacSolutionNerd/EdgeDock/releases/latest",
+  "softwareVersion": "1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Person", "name": "MacSolutionNerd", "url": "https://github.com/MacSolutionNerd"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Why does my Mac's Dock only show on one monitor?",
+     "acceptedAnswer": {"@type": "Answer", "text": "When the Dock is on the left or right, macOS puts it only on the screen with the outermost left or right edge of the whole desktop. The other screens never get it. EdgeDock, a free app, adds a copy of the Dock to those screens."}},
+    {"@type": "Question", "name": "How do I get the Dock on every screen with the Dock on the side?",
+     "acceptedAnswer": {"@type": "Answer", "text": "macOS can't do it by itself: only a Dock at the bottom moves between screens. Install EdgeDock and every other screen gets its own side Dock, while the real Dock stays where it is."}},
+    {"@type": "Question", "name": "My Dock moved to my external monitor. How do I get it back on my MacBook?",
+     "acceptedAnswer": {"@type": "Answer", "text": "macOS puts a side Dock on the screen that is furthest to that side. Arrange the external screen on the other side of the MacBook in System Settings, Displays, or click Move Screens in EdgeDock. Until then EdgeDock shows a copy of the Dock on the MacBook's screen."}},
+    {"@type": "Question", "name": "Can I have the Dock on an iPad (Sidecar) or Android tablet used as a second screen?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. A tablet used as a display is just another screen to macOS, so EdgeDock gives it its own Dock, which you can tap."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="coffee-strip">EdgeDock is free, made in my spare time. If it helps you, <a href="https://buymeacoffee.com/macsolution_nerd">buy me a coffee ☕</a>. It genuinely keeps it going.</div>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="icon.png" alt="">EdgeDock</a>
+  <nav aria-label="Main">
+    <a class="hide-sm" href="#why">Why</a>
+    <a class="hide-sm" href="#install">Install</a>
+    <a class="hide-sm" href="#faq">Questions</a>
+    <a href="https://github.com/MacSolutionNerd/EdgeDock">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap hero">
+  <h1>Your side Dock, <span class="hl">on every screen.</span></h1>
+  <p class="lead">Keep your Dock on the left or right, and macOS shows it on only one monitor. EdgeDock puts an exact copy on all the others. Free.</p>
+  <div class="ctas">
+    <a class="btn" href="https://github.com/MacSolutionNerd/EdgeDock/releases/latest/download/EdgeDock.zip">Download for Mac</a>
+    <a class="btn coffee" href="https://buymeacoffee.com/macsolution_nerd">☕ Buy me a coffee</a>
+  </div>
+  <p class="note">macOS 13 or later · Apple Silicon and Intel · Open source (MIT)</p>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 760 300" focusable="false">
+      <!-- left screen: has the real Dock on its outer edge -->
+      <rect class="il-ink" x="20" y="20" width="340" height="220" rx="14"/>
+      <rect class="il-screen" x="32" y="32" width="316" height="196" rx="4"/>
+      <rect class="il-bar" x="32" y="32" width="316" height="11"/>
+      <rect class="il-win" x="96" y="66" width="200" height="130" rx="7"/>
+      <rect class="il-line" x="114" y="86" width="120" height="8" rx="4"/>
+      <rect class="il-line" x="114" y="104" width="150" height="7" rx="3.5"/>
+      <rect class="il-line" x="114" y="120" width="130" height="7" rx="3.5"/>
+      <rect class="il-real" x="40" y="70" width="28" height="120" rx="9"/>
+      <rect class="il-paper" x="46" y="80" width="16" height="16" rx="4" fill="#fff"/>
+      <rect x="46" y="102" width="16" height="16" rx="4" fill="#fff"/>
+      <rect x="46" y="124" width="16" height="16" rx="4" fill="#fff"/>
+      <rect x="46" y="146" width="16" height="16" rx="4" fill="#fff"/>
+      <rect x="46" y="168" width="16" height="16" rx="4" fill="#fff" opacity=".6"/>
+      <rect class="il-base" x="160" y="240" width="60" height="22"/>
+      <rect class="il-shadow" x="120" y="262" width="140" height="8" rx="4"/>
+      <text class="il-label" x="190" y="292" text-anchor="middle">Real Dock</text>
+      <!-- right screen: EdgeDock on the shared edge -->
+      <rect class="il-ink" x="400" y="20" width="340" height="220" rx="14"/>
+      <rect class="il-screen" x="412" y="32" width="316" height="196" rx="4"/>
+      <rect class="il-bar" x="412" y="32" width="316" height="11"/>
+      <rect class="il-win" x="470" y="66" width="200" height="130" rx="7"/>
+      <rect class="il-line" x="488" y="86" width="120" height="8" rx="4"/>
+      <rect class="il-line" x="488" y="104" width="150" height="7" rx="3.5"/>
+      <rect class="il-acc" x="488" y="124" width="70" height="14" rx="4"/>
+      <rect class="il-ed" x="420" y="70" width="28" height="120" rx="9"/>
+      <rect x="426" y="80" width="16" height="16" rx="4" fill="#fff"/>
+      <rect x="426" y="102" width="16" height="16" rx="4" fill="#fff"/>
+      <rect x="426" y="124" width="16" height="16" rx="4" fill="#fff"/>
+      <rect x="426" y="146" width="16" height="16" rx="4" fill="#fff"/>
+      <rect x="426" y="168" width="16" height="16" rx="4" fill="#fff" opacity=".6"/>
+      <rect class="il-base" x="540" y="240" width="60" height="22"/>
+      <rect class="il-shadow" x="500" y="262" width="140" height="8" rx="4"/>
+      <text class="il-label on" x="570" y="292" text-anchor="middle">EdgeDock</text>
+    </svg>
+  </div>
+</div>
+
+<section class="wrap" id="why">
+  <h2 class="sec-h">macOS gives a side Dock to one screen only.</h2>
+  <p class="sec-lead">A bottom Dock follows you from screen to screen. A left or right Dock can't: it lives only on the outermost edge of your whole desktop.</p>
+  <div class="ledger">
+    <div><h3>The other screen gets nothing</h3><p>With two screens side by side, only one has the outer edge. On the other, the Dock is a long trip away, often on a different display.</p></div>
+    <div><h3>Your Dock can even leave your Mac</h3><p>Put a monitor or tablet on the Dock's side and macOS moves the Dock there, so your MacBook's own screen loses it.</p></div>
+    <div><h3>The workarounds cost something</h3><p>Move the Dock to the bottom, stack your screens vertically, or replace the Dock with another app. EdgeDock needs none of that.</p></div>
+  </div>
+</section>
+
+<section class="wrap sec-wide" id="features">
+  <h2 class="sec-h">The same Dock, not a lookalike.</h2>
+  <p class="sec-lead">Checked pixel by pixel against the real Dock, in Light and Dark Mode.</p>
+  <div class="ledger">
+    <div><h3>Every other screen gets a Dock</h3><p>Monitors, iPads with Sidecar, Android tablets used as displays. Pick left, right, bottom or none for each screen.</p></div>
+    <div><h3>Your items, live</h3><p>Finder, pinned and open apps, recent apps, folders and stacks, minimized windows, badges and the Trash, in the same order. Change your Dock and EdgeDock follows in seconds.</p></div>
+    <div><h3>Works like the Dock</h3><p>Click, launch bounce, magnification, right-click menus with each app's windows, and dragging files onto apps, folders or the Trash.</p></div>
+    <div><h3>Polite between screens</h3><p>Choose whether the pointer pauses at the shared edge or glides through, and how long to rest before the Dock opens.</p></div>
+    <div><h3>Leaves your real Dock alone</h3><p>It reads your Dock's settings and never replaces it. No network, no analytics, one small open-source file.</p></div>
+  </div>
+  <figure class="shot">
+    <img src="styles.png" width="1596" height="1050" alt="EdgeDock in five styles: Tahoe, Big Sur to Sequoia, Yosemite to Catalina, Leopard to Mavericks, Tiger" loading="lazy">
+    <figcaption>Matches your macOS by default, or pick a classic: Tahoe · Big Sur–Sequoia · Yosemite–Catalina · Leopard–Mavericks · Tiger</figcaption>
+  </figure>
+</section>
+
+<section class="wrap sec-wide" id="install">
+  <h2 class="sec-h">Install in a minute.</h2>
+  <ol class="steps steps-3">
+    <li><h3>Download</h3><p>Get <a href="https://github.com/MacSolutionNerd/EdgeDock/releases/latest/download/EdgeDock.zip">EdgeDock.zip</a>, unzip it and drag EdgeDock into Applications.</p></li>
+    <li><h3>Allow it once</h3><p>EdgeDock isn't notarized by Apple. On macOS 15 and later: open it, then System Settings → Privacy &amp; Security → Open Anyway. On macOS 13–14: right-click it → Open.</p></li>
+    <li><h3>Done</h3><p>The Dock appears on your other screens. Optional: allow Accessibility for badges and minimized windows.</p></li>
+  </ol>
+  <p class="note">Prefer Homebrew?</p>
+  <code class="cmd">brew tap macsolutionnerd/tap
+brew trust macsolutionnerd/tap
+brew install --cask edgedock</code>
+  <p class="note">Or <a href="https://github.com/MacSolutionNerd/EdgeDock#option-3-build-from-source">build it from source</a>: it's a single Swift file you can read.</p>
+</section>
+
+<section class="wrap sec-wide" id="who">
+  <h2 class="sec-h">Made for you if…</h2>
+  <div class="ledger">
+    <div><h3>You keep your Dock on the side</h3><p>And work with a MacBook plus a monitor, or two monitors side by side.</p></div>
+    <div><h3>You use a tablet as a second screen</h3><p>Sidecar, Duet, Luna Display, spacedesk or similar. The tablet gets a Dock you can tap.</p></div>
+    <div><h3>Your Dock keeps jumping screens</h3><p>EdgeDock shows a copy where you need it and offers a one-click fix.</p></div>
+  </div>
+</section>
+
+<section class="wrap sec-wide" id="faq">
+  <h2 class="sec-h">Questions.</h2>
+  <div class="faq">
+    <details><summary>Why does my Mac's Dock only show on one monitor?</summary>
+      <p>When the Dock is on the left or right, macOS puts it only on the screen with the outermost left or right edge of your whole desktop. The other screens never get it. EdgeDock adds a copy of the Dock to those screens.</p></details>
+    <details><summary>How do I get the Dock on every screen with the Dock on the side?</summary>
+      <p>macOS can't do it by itself: only a Dock at the bottom moves between screens. Install EdgeDock and every other screen gets its own side Dock, while your real Dock stays where it is.</p></details>
+    <details><summary>My Dock moved to my external monitor. How do I get it back on my MacBook?</summary>
+      <p>macOS put it on the screen that's furthest to that side. In System Settings → Displays, arrange the external screen on the other side of your MacBook, or click Move Screens in EdgeDock. Until then, EdgeDock shows a copy of your Dock on your MacBook.</p></details>
+    <details><summary>Can I have the Dock on my iPad or Android tablet used as a second screen?</summary>
+      <p>Yes. A tablet used as a display is just another screen to macOS, so EdgeDock gives it its own Dock, which you can tap.</p></details>
+    <details><summary>Does it change or replace my real Dock?</summary>
+      <p>No. It only reads your Dock's settings. It changes your real Dock only when you use the same controls the real Dock has, such as Keep in Dock in its right-click menu.</p></details>
+    <details><summary>Does anything leave my Mac?</summary>
+      <p>No. EdgeDock has no network code and no analytics. Accessibility and Screen Recording are optional and stay on your Mac.</p></details>
+    <details><summary>Is it really free?</summary>
+      <p>Yes, and open source under the MIT license. If it helps you, <a href="https://buymeacoffee.com/macsolution_nerd">a coffee</a> is a kind way to say thanks.</p></details>
+  </div>
+</section>
+
+<section class="wrap sec-wide" id="next">
+  <div class="teaser">
+    <span class="kicker">Coming soon</span>
+    <h2>The next big thing is almost here.</h2>
+    <p>Something new for your Mac and the tablet in your drawer, from the maker of EdgeDock. Follow on GitHub to hear first.</p>
+    <a class="btn plain" href="https://github.com/MacSolutionNerd">Follow MacSolutionNerd</a>
+  </div>
+</section>
+
+<section class="wrap sec-close" id="links">
+  <div class="links">
+    <a href="https://buymeacoffee.com/macsolution_nerd"><b>☕ Buy me a coffee</b><span>Support free Mac tools</span></a>
+    <a href="https://github.com/MacSolutionNerd/EdgeDock"><b>Source code</b><span>Open source on GitHub</span></a>
+    <a href="https://github.com/MacSolutionNerd/EdgeDock/issues"><b>Report a problem</b><span>Bugs and ideas welcome</span></a>
+    <a href="https://github.com/MacSolutionNerd"><b>MacSolutionNerd</b><span>More macOS fixes and tools</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 MacSolutionNerd · MIT license</span>
+    <nav aria-label="Links"><a href="https://github.com/MacSolutionNerd/EdgeDock">GitHub</a><a href="https://github.com/MacSolutionNerd/EdgeDock/releases">Releases</a><a href="https://buymeacoffee.com/macsolution_nerd">Buy me a coffee</a></nav>
+    <p class="tm">Mac, macOS, iPad and Sidecar are trademarks of Apple Inc. EdgeDock is not affiliated with Apple.</p>
+  </div>
+</footer>
+</body>
+</html>
